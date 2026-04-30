@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Staff Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-calendar-alt"></i> Staff Scheduler Pro</h1>
+            <div class="header-controls">
+                <button id="newScheduleBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Новый график
+                </button>
+                <button id="saveBtn" class="btn btn-success">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <button id="loadBtn" class="btn btn-secondary">
+                    <i class="fas fa-folder-open"></i> Загрузить
+                </button>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+                <button id="exportBtn" class="btn btn-info">
+                    <i class="fas fa-download"></i> Экспорт
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="employee-management">
+                    <h3>Сотрудники</h3>
+                    <div class="add-employee-form">
+                        <input type="text" id="employeeNameInput" placeholder="Имя сотрудника" class="form-control">
+                        <button id="addEmployeeBtn" class="btn btn-primary btn-sm">
+                            <i class="fas fa-user-plus"></i> Добавить
+                        </button>
+                    </div>
+                    <div id="employeesList" class="employees-list"></div>
+                </div>
+
+                <div class="pattern-management">
+                    <h3>Паттерны смен</h3>
+                    <div id="patternsList" class="patterns-list"></div>
+                    <button id="addPatternBtn" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-plus-circle"></i> Новый паттерн
+                    </button>
+                </div>
+            </aside>
+
+            <main class="schedule-container">
+                <div class="schedule-controls">
+                    <div class="year-selector">
+                        <button id="prevYearBtn" class="btn btn-icon"><i class="fas fa-chevron-left"></i></button>
+                        <span id="currentYearDisplay">2024</span>
+                        <button id="nextYearBtn" class="btn btn-icon"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="view-controls">
+                        <button id="monthViewBtn" class="btn btn-sm btn-outline active">Месяц</button>
+                        <button id="quarterViewBtn" class="btn btn-sm btn-outline">Квартал</button>
+                    </div>
+                </div>
+                <div id="scheduleGrid" class="schedule-grid"></div>
+            </main>
+        </div>
+
+        <!-- Модальные окна -->
+        <div id="patternModal" class="modal">
+            <div class="modal-content">
+                <h3>Редактирование паттерна</h3>
+                <input type="text" id="patternNameInput" placeholder="Название паттерна" class="form-control">
+                <div class="pattern-editor">
+                    <div id="patternSequence" class="pattern-sequence"></div>
+                    <div class="pattern-controls">
+                        <button id="addDayBtn" class="btn btn-sm btn-outline">День</button>
+                        <button id="addNightBtn" class="btn btn-sm btn-outline">Ночь</button>
+                        <button id="addOffBtn" class="btn btn-sm btn-outline">Выходной</button>
+                        <button id="clearPatternBtn" class="btn btn-sm btn-danger">Очистить</button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="savePatternBtn" class="btn btn-primary">Сохранить</button>
+                    <button id="cancelPatternBtn" class="btn btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="shiftModal" class="modal">
+            <div class="modal-content">
+                <h3>Изменить смену</h3>
+                <select id="shiftSelect" class="form-control">
+                    <option value="">Не задано</option>
+                    <option value="Д">День</option>
+                    <option value="Н">Ночь</option>
+                    <option value="В">Выходной</option>
+                    <option value="О">Отпуск</option>
+                </select>
+                <div class="modal-actions">
+                    <button id="saveShiftBtn" class="btn btn-primary">Применить</button>
+                    <button id="clearShiftBtn" class="btn btn-warning">Очистить</button>
+                    <button id="cancelShiftBtn" class="btn btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
